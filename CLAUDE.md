@@ -103,7 +103,7 @@
 | `daily.yml` 可被 `workflow_dispatch` | Worker 哨兵（主觸發）、本站「🔄 更新資料」鈕 |
 
 本站消費別人的：`taiwan-flow-live-v2/data/twse_holidays.json`（家族休市行事曆，後端走 raw main、前端走同源相對路徑；規格正本 `taiwan-flow-live-v2/docs/holiday-calendar.md`）。
-**四站同步但非逐字**：`loadSiteVer()`＋footer `#siteVer`（本站 key `tf_site_ver`，失敗靜默隱藏）與前端憑證表單（grep `// ---------- 前端憑證`）——改行為四站一起改，正本在 `postmkt/CLAUDE.md`「不可破壞的約定」第 2、6 條。姊妹專案 `taiwan-stock-radar` 預計以本專案 JSON 為資料源。
+**四站同步但非逐字**：`loadSiteVer()`＋footer `#siteVer`（本站 key `tf_site_ver`，失敗靜默隱藏）。前端憑證區段（grep `// ---------- 前端憑證`）只剩本站與 postmkt，2026-12-15 核對逐字相同，改一站兩站一起改。正本在 `postmkt/CLAUDE.md`「不可破壞的約定」第 2、6 條。姊妹專案 `taiwan-stock-radar` 預計以本專案 JSON 為資料源。
 
 ## 環境
 
