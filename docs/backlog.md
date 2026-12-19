@@ -4,6 +4,7 @@
 「現況未查證」表示該筆抄自既有文件，登錄時沒有重新確認。
 
 ## 待處理
+- `parity.yml`／`canon.yml` 也用 `./.github/actions/notify-failure`，抓碼整個失敗時同樣開不出告警 issue（daily／verify 已在 PR #16 補上 sparse checkout）。2026-12-19 登錄。
 - `CLAUDE.md`「跨站契約」表待補：`status.json` 的 `actual_date`（Worker `/status`、看門狗讀）、`data/daily/*.json`／`totals.json`／`futures/`／`latest.json`（postmkt 市場總覽、taiwan-flow-live-v2 `reconcile.yml` 讀）。2026-11-28 瘦身時發現。
 - `CLAUDE.md` 內留有本機絕對路徑（含使用者姓名），是否保留待使用者決定。
 - 非交易日手動觸發會亮紅（`fm_get` 把 400 視為錯誤）——使用者曾指示暫緩。

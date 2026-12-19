@@ -29,9 +29,22 @@ jobs:
     # 這個 step 根本不會執行，等於前兩次已經抓好的資料整包丟掉。
     timeout-minutes: 55
     steps:
+      # 抓碼失敗不直接讓 job 掛掉：checkout 自帶的 3 次重試只撐約 45 秒，GitHub 端網路
+      # 中斷常比這久（2026-12-19 verify 班三次都 bad pack header，整班沒跑）。先等 60 秒再抓一次。
       - uses: actions/checkout@v5
+        id: checkout
+        continue-on-error: true
         with:
           fetch-depth: 0   # 完整歷史，push 前 rebase 才穩（淺層 clone 會讓 rebase 出錯）
+
+      - name: Wait before checkout retry
+        if: steps.checkout.outcome == 'failure'
+        run: sleep 60
+
+      - uses: actions/checkout@v5
+        if: steps.checkout.outcome == 'failure'
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v6
         with:
@@ -117,6 +130,15 @@ jobs:
         run: |
           echo "::error::預期交易日缺料（status=missing），已推送 status.json；等待 verify 班補回或人工處理"
           exit 1
+
+      # 抓碼整個失敗時工作區沒有本地 action，下一步會報「Can't find action.yml」、告警 issue
+      # 開不出來（2026-12-19 實際發生）。這時只補抓 .github/actions 這一小塊。
+      - name: Fetch notify action if checkout failed
+        if: (failure() || cancelled()) && hashFiles('.github/actions/notify-failure/action.yml') == ''
+        uses: actions/checkout@v5
+        with:
+          sparse-checkout: .github/actions
+          fetch-depth: 1
 
       - name: Notify failure
         # cancelled 也要告警：跑一半被取消（GitHub 端異常或誤按）同樣代表該場沒產出，
